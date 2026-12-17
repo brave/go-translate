@@ -17,10 +17,10 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
       with:
         role-to-assume: ${{ secrets.GDBP_AWS_IAM_ROLE_ARN }}
         aws-region: us-west-2
 
     - name: Translate Deployments
-      uses: brave-intl/general-docker-build-pipeline-action@48fff8e6ce2a8c896eb61d6a5a03f8c4648ca548 # v1.0.43
+      uses: brave-intl/general-docker-build-pipeline-action@447249a62cd63fcae2f3afd5e911e834c57d1432 # v1.0.49
