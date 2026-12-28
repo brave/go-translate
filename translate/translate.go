@@ -131,10 +131,12 @@ func ToLingvanexRequest(r *http.Request, serverURL string, aligner *int) (*http.
 			return nil, false, errors.New("No matching lnxFrom language code:" + err.Error())
 		}
 		reqBody.From = lnxFrom
+		// Lingvanex rejects the aligner with ALIGNER_NOT_SUPPORTED when the
+		// auto-detected direction has no aligner model, failing the whole request.
+		reqBody.Aligner = aligner
 	}
 	reqBody.To = lnxTo
 	reqBody.TranslateMode = "html"
-	reqBody.Aligner = aligner
 	reqBody.Data = qVals
 
 	body, err := json.Marshal(reqBody)
